@@ -7,6 +7,6 @@ public class Circlearea {
         r = scan.nextDouble();
         area = Math.PI * Math.pow(r, 2);
         System.out.print("Area=" + area);
-        scan.close();// scanf("%d") এর বদলে nextInt()
+        scan.close();
     }
 }
