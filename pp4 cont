@@ -1,0 +1,30 @@
+public class ProductFilter {
+
+    static void filterProducts(String category) {
+        System.out.println("Searching products by category: " + category);
+    }
+
+    static void filterProducts(double minPrice, double maxPrice) {
+        System.out.println("Searching products with price range: $" + minPrice + " to $" + maxPrice);
+    }
+
+    static void filterProducts(String brand, boolean byBrand) {
+        System.out.println("Searching products by brand: " + brand);
+    }
+
+    static void filterProducts(String category, double minPrice, double maxPrice) {
+        System.out.println("Searching products in category: " + category + " with price range: $" + minPrice + " to $" + maxPrice);
+    }
+
+    static void filterProducts(String category, double minPrice, double maxPrice, String brand) {
+        System.out.println("Searching products in category: " + category + ", price range: $" + minPrice + " to $" + maxPrice + ", brand: " + brand);
+    }
+
+    public static void main(String[] args) {
+        filterProducts("electronics");
+        filterProducts(100, 500);
+        filterProducts("Nike", true);
+        filterProducts("fashion", 50, 200);
+        filterProducts("electronics", 100, 500, "Apple");
+    }
+}
