@@ -1,0 +1,92 @@
+public class Wallet {
+    private static int counter = 0;
+    private final int id;
+    private double balance;
+    private String lastWithdrawMode;
+
+    public Wallet() {
+        counter++;
+        this.id = counter;
+        this.balance = 0;
+        this.lastWithdrawMode = "None";
+    }
+
+    public Wallet(double initialBalance) {
+        counter++;
+        this.id = counter;
+        this.balance = initialBalance;
+        this.lastWithdrawMode = "None";
+    }
+
+    public void deposit(double amount) {
+        this.balance = this.balance + amount;
+    }
+
+    public void withdraw(double amount) {
+        this.balance = this.balance - amount;
+        this.lastWithdrawMode = "Normal";
+    }
+
+    public void withdraw(double amount, String mode) {
+        this.balance = this.balance - amount;
+        this.lastWithdrawMode = mode;
+    }
+
+    public double getBalance() {
+        return this.balance;
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public String getLastWithdrawMode() {
+        return this.lastWithdrawMode;
+    }
+
+    public static void addBonus(Wallet w, double amount) {
+        w.balance = w.balance + amount;
+    }
+
+    public static void swapWallets(Wallet w1, Wallet w2) {
+        Wallet temp = w1;
+        w1 = w2;
+        w2 = temp;
+    }
+
+    public static double depositProcedural(double balance, double amount) {
+        return balance + amount;
+    }
+
+    public static double withdrawProcedural(double balance, double amount) {
+        return balance - amount;
+    }
+
+    public static void main(String[] args) {
+        // Task#01: Procedural style with balance_1 and balance_2
+        double balance_1 = 500;
+        double balance_2 = 300;
+        balance_1 = depositProcedural(balance_1, 200);
+        balance_2 = withdrawProcedural(balance_2, 100);
+        System.out.println("Procedural balance_1: " + balance_1);
+        System.out.println("Procedural balance_2: " + balance_2);
+
+        // Task#02 & Task#03: Wallet objects with unique IDs and overloaded constructors
+        Wallet wallet1 = new Wallet();
+        Wallet wallet2 = new Wallet(1000);
+
+        wallet1.deposit(400);
+
+        // Task#04: Overloaded withdraw methods
+        wallet2.withdraw(150);
+        wallet2.withdraw(200, "ATM");
+        wallet1.withdraw(50, "ONLINE");
+
+        // Task#05: addBonus and swap test
+        addBonus(wallet1, 100);
+        swapWallets(wallet1, wallet2);
+
+        System.out.println("Wallet " + wallet1.getId() + " balance: " + wallet1.getBalance() + ", last mode: " + wallet1.getLastWithdrawMode());
+        System.out.println("Wallet " + wallet2.getId() + " balance: " + wallet2.getBalance() + ", last mode: " + wallet2.getLastWithdrawMode());
+    }
+}
